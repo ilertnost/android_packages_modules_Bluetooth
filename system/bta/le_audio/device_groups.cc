@@ -103,7 +103,7 @@ bool LeAudioDeviceGroup::IsAnyDeviceConnected(void) const { return NumOfConnecte
 
 bool LeAudioDeviceGroup::IsAnyDeviceDisconnecting(void) const {
   /* return true if any device is disconnecting or pending*/
-  for (auto const leAudioDevice : leAudioDevices_) {
+  for (const auto& leAudioDevice : leAudioDevices_) {
     auto dev = leAudioDevice.lock();
     if (dev && (dev->conn_id_ != GATT_INVALID_CONN_ID)) {
       auto state = dev->GetConnectionState();
