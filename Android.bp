@@ -82,6 +82,9 @@ cc_defaults {
         // this toolchain and Qualcomm ships with these as warnings only.
         // Keep them visible but do not fail the build on them.
         "-Wno-unused",
+        "-Wno-unused-parameter",
+        "-Wno-unused-but-set-parameter",
+        "-Wno-unused-private-field",
         "-Wthread-safety",
     ],
     c_std: "c99",
