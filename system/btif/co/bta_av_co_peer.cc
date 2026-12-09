@@ -169,7 +169,6 @@ BtaAvCoSep* BtaAvCoPeerCache::FindPeerSource(BtaAvCoPeer* p_peer,
 }
 
 bool bta_av_co_check_peer_eligible_for_aac_codec(const BtaAvCoPeer* p_peer) {
-  char remote_name[248] = "";
   bool aac_support = false;
   log::verbose("{}", __func__);
   if (interop_match_addr(INTEROP_ENABLE_AAC_CODEC, p_peer->addr)) {
