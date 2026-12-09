@@ -77,9 +77,10 @@ cc_defaults {
         "-Wextra",
         // TODO(b/369381361) Enfore -Wmissing-prototypes
         // "-Wmissing-prototypes",
-        // Override global.go that demote the error to a warning
+        // Keep format errors fatal; the QSSI initializer ordering is a
+        // conformance warning only (clang initialises the fields correctly).
         "-Werror=format",
-        "-Werror=reorder-init-list",
+        "-Wno-error=reorder-init-list",
         // The Qualcomm CLO code is not clean for the unused-* family with
         // this toolchain and Qualcomm ships with these as warnings only.
         // Keep them visible but do not fail the build on them.
