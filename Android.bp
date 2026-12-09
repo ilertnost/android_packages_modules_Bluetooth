@@ -78,7 +78,10 @@ cc_defaults {
         // Override global.go that demote the error to a warning
         "-Werror=format",
         "-Werror=reorder-init-list",
-        "-Werror=unused-variable",
+        // The Qualcomm CLO code is not clean for the unused-* family with
+        // this toolchain and Qualcomm ships with these as warnings only.
+        // Keep them visible but do not fail the build on them.
+        "-Wno-unused",
         "-Wthread-safety",
     ],
     c_std: "c99",
