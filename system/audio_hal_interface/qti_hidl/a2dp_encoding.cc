@@ -539,7 +539,6 @@ bool a2dp_get_selected_hal_codec_config(CodecConfiguration* codec_config) {
   A2dpCodecConfig* a2dp_config = bta_av_get_a2dp_current_codec();
   uint8_t p_codec_info[AVDT_CODEC_SIZE];
   uint8_t codec_type;
-  uint32_t bitrate = 0;
   tA2DP_ENCODER_INIT_PEER_PARAMS peer_param;
   if (codec_config == nullptr) {
     return false;
@@ -859,8 +858,6 @@ bool a2dp_get_selected_hal_codec_config_2_1(CodecConfiguration_2_1* codec_config
   A2dpCodecConfig* a2dp_config = bta_av_get_a2dp_current_codec();
   uint8_t p_codec_info[AVDT_CODEC_SIZE];
   uint8_t codec_type;
-  uint32_t bitrate = 0;
-  int cis_count = 2;
   tA2DP_ENCODER_INIT_PEER_PARAMS peer_param;
   if (codec_config == nullptr) {
     return false;

@@ -225,8 +225,8 @@ public:
 
   static constexpr PcmParameters kInvalidPcmConfiguration = {
           .sampleRate = SampleRate::RATE_UNKNOWN,
-          .bitsPerSample = BitsPerSample::BITS_UNKNOWN,
-          .channelMode = ChannelMode::UNKNOWN};
+          .channelMode = ChannelMode::UNKNOWN,
+          .bitsPerSample = BitsPerSample::BITS_UNKNOWN};
 
 private:
   // Helper function to connect to an IBluetoothAudioProvider
