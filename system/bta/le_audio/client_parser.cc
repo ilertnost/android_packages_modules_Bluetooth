@@ -566,7 +566,7 @@ void TestLeXPacRecords(uint8_t* pp, uint16_t codec) {
                        without_vs_feature);
     }
     if (strlen(new_values) > 0) {
-      sscanf(new_values, "%x %x %x %x %x", &sf, &cv, &fd, &fb, &pc);
+      sscanf(new_values, "%hhx %hhx %hhx %hhx %hhx", &sf, &cv, &fd, &fb, &pc);
       *(pp + 9) = 0x11;
       *(pp + 10) = sf;
       *(pp + 11) = cv;
