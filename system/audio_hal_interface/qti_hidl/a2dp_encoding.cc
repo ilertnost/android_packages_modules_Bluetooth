@@ -492,22 +492,6 @@ ChannelMode a2dp_codec_to_hal_channel_mode(const btav_a2dp_codec_config_t& a2dp_
   }
 }
 
-LdacQualityIndex a2dp_codec_to_hal_ldac_quality_index(
-        const btav_a2dp_codec_config_t& a2dp_codec_config) {
-  switch (a2dp_codec_config.codec_specific_1) {
-    case 1000:
-      return LdacQualityIndex::QUALITY_HIGH;
-    case 1001:
-      return LdacQualityIndex::QUALITY_MID;
-    case 1002:
-      return LdacQualityIndex::QUALITY_LOW;
-    case 1003:
-      return LdacQualityIndex::QUALITY_ABR;
-    default:
-      return LdacQualityIndex::QUALITY_ABR;
-  }
-}
-
 static bool isScramblingEnabled() {
   uint8_t num_supported_freqs = 0;
   uint8_t* supported_frequencies =
@@ -1239,8 +1223,6 @@ void get_hal_version() {
     }
   }
 }
-
-static bool is_qti_hal_enabled = false;
 
 // Fall back to software encoding as QTI HIDL HAL lacks LHDCv5 offload support.
 static bool use_hw_a2dp_offload() {
