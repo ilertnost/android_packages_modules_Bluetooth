@@ -1122,7 +1122,6 @@ void Device::GetElementAttributesResponse(uint8_t label,
     log::info("setting ctrl_mtu_ = 672(L2CAP_DEFAULT_MTU)");
     ctrl_mtu_ = L2CAP_DEFAULT_MTU;
   }
-  bool all_attributes_flag = com_android_bluetooth_flags_get_all_element_attributes_empty();
 
   auto response = GetElementAttributesResponseBuilder::MakeBuilder(ctrl_mtu_);
 
